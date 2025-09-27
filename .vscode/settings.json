@@ -1,3 +1,4 @@
 {
-    "C_Cpp.default.compilerPath": "c:\\Dev-Cpp\\bin\\g++.exe"
+    "C_Cpp.default.compilerPath": "c:\\Dev-Cpp\\bin\\g++.exe",
+    "editor.experimental.preferTreeSitter.css": false
 }
