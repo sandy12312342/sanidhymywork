@@ -1,4 +1,12 @@
-n=int(input("enetr a grade"))
+l=[]
+for i in range(1,6):
+    n=int(input("enetr a grade"))
+    l.append(n)
+sum=sum(l)
+n=sum/5
+print("average total marks are",sum)
+print("average marks are",n)
+print("grade is")
 if n>90:
     print('A')
 elif n>80 and n<90:
