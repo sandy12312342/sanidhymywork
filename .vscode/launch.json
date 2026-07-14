@@ -3,6 +3,34 @@
     "configurations": [
         {
             "type": "java",
+            "name": "java_lab3",
+            "request": "launch",
+            "mainClass": "java_lab3",
+            "projectName": "sanidhymywork_c2707c50"
+        },
+        {
+            "type": "java",
+            "name": "App",
+            "request": "launch",
+            "mainClass": "App",
+            "projectName": "sanidhymywork_c2707c50"
+        },
+        {
+            "type": "java",
+            "name": "java_lab",
+            "request": "launch",
+            "mainClass": "java_lab",
+            "projectName": "sanidhymywork_c2707c50"
+        },
+        {
+            "type": "java",
+            "name": "java_lab",
+            "request": "launch",
+            "mainClass": "java_lab_SY.java_lab.java_lab",
+            "projectName": "sanidhymywork_c2707c50"
+        },
+        {
+            "type": "java",
             "name": "test",
             "request": "launch",
             "mainClass": "test",
