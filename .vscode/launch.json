@@ -6,6 +6,13 @@
             "name": "test",
             "request": "launch",
             "mainClass": "test",
+            "projectName": "sanidhymywork_c2707c50"
+        },
+        {
+            "type": "java",
+            "name": "test",
+            "request": "launch",
+            "mainClass": "test",
             "projectName": "vs code_b5a8acd7"
         },
         {
