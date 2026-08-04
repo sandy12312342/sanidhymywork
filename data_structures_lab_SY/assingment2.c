@@ -12,7 +12,7 @@ int main()
     }
     for (int i=0;i<n;i++)
     {
-        printf("%d",arr[i]);
+        printf("%d ",arr[i]);
     }
     int num;
     printf("enter the num to be searched \n");

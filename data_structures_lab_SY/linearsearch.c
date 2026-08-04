@@ -1,78 +1,73 @@
 #include <stdio.h>
-int linearSearch(int arr[], int n, int key, int *comparisons) {
-    *comparisons = 0;
-    for (int i = 0; i < n; i++) {
-        (*comparisons)++;
-        if (arr[i] == key)
-            return i; 
-    }
-    return -1; 
+#include <math.h>
+void sortArray(int arr[], int n) {
+    for (int i = 0; i < n - 1; i++)
+        for (int j = 0; j < n - i - 1; j++)
+            if (arr[j] > arr[j + 1]) {
+                int tmp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = tmp;
+            }
 }
+int binarySearch(int arr[], int n, int key, int *comparisons) {
+    int low = 0, high = n - 1;
+    *comparisons = 0;
 
+    while (low <= high) {
+        int mid = low + (high - low) / 2; 
+        (*comparisons)++;
+
+        if (arr[mid] == key)
+            return mid;
+        else if (arr[mid] < key)
+            low = mid + 1;
+        else
+            high = mid - 1;
+    }
+    return -1;
+}
 int main() {
     int n, key, comparisons, result;
-
-    // Input: number of students
-    printf("Enter number of students ");
+    printf("Enter number of products ");
     scanf("%d", &n);
-
     if (n <= 0) {
-        printf("Invalid input. Enter between 1 and %d.\n");
+        printf("Invalid input\n");
         return 1;
     }
-
-    int rollNumbers[n];
-
-    // Input: roll numbers (unsorted)
-    printf("Enter %d roll numbers (unsorted):\n", n);
+    int productIDs[n];
+    printf("Enter %d product IDs:\n", n);
     for (int i = 0; i < n; i++) {
-        printf("  Roll[%d]: ", i + 1);
-        scanf("%d", &rollNumbers[i]);
+        printf("  Product[%d]: ", i + 1);
+        scanf("%d", &productIDs[i]);
     }
-
-    // Display stored array
-    printf("\n--- Class Roll List ---\n");
-    printf("Index | Roll Number\n");
-    printf("------+------------\n");
+    sortArray(productIDs, n);
+    printf("\n--- Sorted Inventory ---\n");
+    printf("Index | Product ID\n");
     for (int i = 0; i < n; i++)
-        printf("  %3d  |    %d\n", i + 1, rollNumbers[i]);
+        printf("  %3d  |   %d\n", i + 1, productIDs[i]);
 
-    // Input: search key
-    printf("\nEnter roll number to search: ");
+    printf("\nEnter product ID to search: ");
     scanf("%d", &key);
-
-    // Search
-    result = linearSearch(rollNumbers, n, key, &comparisons);
-
-    // Output
+    result = binarySearch(productIDs, n, key, &comparisons);
     printf("\n--- Search Result ---\n");
     if (result != -1)
-        printf("Roll number %d FOUND at position %d (index %d).\n",
+        printf("Product ID %d FOUND at position %d (index %d).\n",
                key, result + 1, result);
     else
-        printf("Roll number %d NOT FOUND in the list.\n", key);
+        printf("Product ID %d NOT FOUND in inventory.\n", key);
 
-    printf("Total comparisons made: %d\n", comparisons);
-
-    // Time complexity analysis
-    printf("\n--- Time Complexity Analysis ---\n");
-    printf("Array size (n)       : %d\n", n);
-    printf("Comparisons made     : %d\n", comparisons);
-    printf("Best Case  O(1)      : Target is at index 0 (1 comparison)\n");
-    printf("Worst Case O(n)      : Target at last index or absent (%d comparisons)\n", n);
-    printf("Average Case O(n/2)  : ~%d comparisons on average\n", n / 2);
-
+    printf("Total comparisons made : %d\n", comparisons);
     if (result != -1) {
-        printf("\nThis search terminated at position %d out of %d.\n",
-               result + 1, n);
-        if (result == 0)
-            printf("Best case achieved.\n");
-        else if (result == n - 1)
-            printf("Worst case achieved (last position).\n");
+        if (comparisons == 1)
+            printf("\nBest case achieved — key was the first mid-point probed.\n");
+        else if (comparisons == n)
+            printf("\nWorst case achieved — maximum probes used.\n");
         else
-            printf("Neither best nor worst case.\n");
+            printf("\nNeither best nor worst case — terminated at probe %d of max %d.\n",
+                   comparisons, n);
     } else {
-        printf("\nElement absent — full traversal done. Worst case achieved.\n");
+        printf("\nElement absent — exhausted all %d probes. Worst case achieved.\n",
+               comparisons);
     }
 
     return 0;
